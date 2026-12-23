@@ -1,0 +1,11 @@
+..                                                                       [100%]
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.16-final-0 _______________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+labcore\generator.py      22      0   100%
+----------------------------------------------------
+TOTAL                     22      0   100%
+Required test coverage of 80% reached. Total coverage: 100.00%
+2 passed in 7.97s
