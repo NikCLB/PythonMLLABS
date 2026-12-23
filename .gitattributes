@@ -5,3 +5,4 @@
 *.png binary
 *.mp4 binary
 *.webm binary
+data/*.csv -text
