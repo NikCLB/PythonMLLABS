@@ -29,7 +29,12 @@ def main(c):
                 y, sec = predict(h, ref, k)
                 if i:
                     bench.append(
-                        {"workers": k, "repeat": i, "ms": sec * 1000, "rps": len(y) / sec}
+                        {
+                            "workers": k,
+                            "repeat": i,
+                            "ms": sec * 1000,
+                            "rps": len(y) / sec,
+                        }
                     )
         df = pd.DataFrame(bench)
         df.to_csv(p / "parallel_benchmark.csv", index=False)
@@ -42,9 +47,9 @@ def main(c):
             ("prior", {"prior": 0.93}),
         ]:
             half = c.window * 2
-            left = generate(c.model_copy(update={"seed": c.seed + 2, "size": half})).iloc[
-                :, :-1
-            ]
+            left = generate(
+                c.model_copy(update={"seed": c.seed + 2, "size": half})
+            ).iloc[:, :-1]
             right = generate(
                 c.model_copy(update={"seed": c.seed + 3, "size": half} | change)
             ).iloc[:, :-1]

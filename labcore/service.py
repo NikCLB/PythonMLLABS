@@ -40,16 +40,20 @@ class Switch(BaseModel):
     workers: int = Field(default=1, ge=1, le=os.cpu_count() or 1)
 
 
-def build(c):
+def build(c, root=None):
     import torch
 
     torch.set_num_threads(1)
     app = FastAPI()
     lock = threading.RLock()
     paths = {"ml": folder(2) / "ml_model.joblib", "dl": folder(3) / "dl_model.pt"}
+    if root is not None:
+        paths = {k: root / v.name for k, v in paths.items()}
     registry = {}
     for v, path in paths.items():
-        metrics = pd.read_csv(path.parent / (v + "_metrics.csv")).query("mode=='full'")
+        metrics = pd.read_csv(
+            folder(2 if v == "ml" else 3) / (v + "_metrics.csv")
+        ).query("mode=='full'")
         registry[v] = {
             "path": path.as_posix(),
             "sha256": sha(path),
@@ -57,7 +61,7 @@ def build(c):
             "status": "рабочая" if v == "ml" else "пробная",
         }
     history = []
-    params = dict(np.load(folder(4) / "validator_params.npz"))
+    params = dict(np.load((root or folder(4)) / "validator_params.npz"))
     ml = joblib.load(paths["ml"])
     weights = torch.load(paths["dl"], map_location="cpu", weights_only=True)
     net = network(c)

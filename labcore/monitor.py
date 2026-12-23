@@ -15,6 +15,7 @@ url = "http://127.0.0.1:8133"
 runtime = Path("runtime")
 runtime.mkdir(exist_ok=True)
 app = FastAPI()
+profile = {}
 
 
 def watch():
@@ -48,7 +49,7 @@ def watch():
 
 @app.get("/status")
 def status():
-    return FileResponse(runtime / "health.json")
+    return {"profile": profile, "latest": (runtime / "health.json").read_text()}
 
 
 @app.get("/graph")

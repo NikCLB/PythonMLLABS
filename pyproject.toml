@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wdbc-laboratory"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+ "scikit-learn==1.7.2","torch==2.8.0","numpy==2.2.6","pandas==2.3.3",
+ "mlflow-skinny==3.5.1","evidently==0.7.23","pydantic>=2.10","fastapi","uvicorn",
+ "seaborn","matplotlib","httpx","psutil","joblib","scipy","tabulate"
+]
+
+[project.optional-dependencies]
+dev = ["pytest","pytest-cov","ruff","pre-commit","playwright","imageio-ffmpeg"]
+
+[project.scripts]
+train_ml = "labcore.cli:train_ml"
+train_dl = "labcore.cli:train_dl"
+train_validator = "labcore.cli:train_validator"
+generate = "labcore.cli:generate"
+serve = "labcore.cli:serve"
+evaluate = "labcore.cli:evaluate"
+monitor = "labcore.cli:monitor"
+
+[tool.setuptools]
+packages = ["labcore"]
