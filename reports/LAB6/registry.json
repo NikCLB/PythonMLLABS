@@ -1,0 +1,86 @@
+{
+  "versions": {
+    "ml": {
+      "path": "reports/LAB2/ml_model.joblib",
+      "sha256": "1443abce5a634a0863f317abe331e6153bf5c8cf24df166c222a2696dbe91e7b",
+      "metrics": {
+        "accuracy": 0.956140350877193,
+        "recall": 0.9761904761904762,
+        "precision": 0.9111111111111112,
+        "AP": 0.9925839188134272,
+        "ROC": 0.9937169312169312
+      },
+      "status": "рабочая"
+    },
+    "dl": {
+      "path": "reports/LAB3/dl_model.pt",
+      "sha256": "dea67c1b571d16c379a2ec983fae427eaa6b80a4b17e44a19f9199a4c7a2def3",
+      "metrics": {
+        "accuracy": 0.9473684210526316,
+        "recall": 0.9761904761904762,
+        "precision": 0.8913043478260869,
+        "AP": 0.9943138257091746,
+        "ROC": 0.996031746031746
+      },
+      "status": "снята"
+    }
+  },
+  "history": [
+    {
+      "time": 1798031349.8766308,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031349.8776314,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031349.878346,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031349.8788805,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031349.8798902,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031349.8798902,
+      "previous": "ml",
+      "version": "ml",
+      "reason": "contract",
+      "workers": 1
+    },
+    {
+      "time": 1798031350.362839,
+      "previous": "ml",
+      "version": "dl",
+      "reason": "drill",
+      "workers": 1
+    },
+    {
+      "time": 1798031350.5103855,
+      "previous": "dl",
+      "version": "ml",
+      "reason": "drill",
+      "workers": 1
+    }
+  ]
+}
