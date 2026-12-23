@@ -1,0 +1,84 @@
+LAB 1
+python -m labcore.check 1 hash
+python -m labcore.check 1 balance
+python -m labcore.check 1 quality
+python -m labcore.check 1 features
+python -m labcore.check 1 hooks
+python -m labcore.check 1 tamper
+python -m labcore.check 1 verify
+python -m labcore.check 1 report
+
+LAB 2
+python -m labcore.check 2 baseline
+python -m labcore.check 2 full
+python -m labcore.check 2 chunk
+python -m labcore.check 2 compare
+python -m labcore.check 2 cost
+python -m labcore.check 2 growth
+python -m labcore.check 2 negative
+python -m labcore.check 2 model
+python -m labcore.check 2 report
+python -m labcore.check 2 verify
+
+LAB 3
+python -m labcore.check 3 curves
+python -m labcore.check 3 full
+python -m labcore.check 3 chunk
+python -m labcore.check 3 compare
+python -m labcore.check 3 unseeded
+python -m labcore.check 3 negative
+python -m labcore.check 3 growth
+python -m labcore.check 3 model
+python -m labcore.check 3 verify
+python -m labcore.check 3 report
+
+LAB 4
+python -m labcore.check 4 hash
+python -m labcore.check 4 full
+python -m labcore.check 4 chunk
+python -m labcore.check 4 compare
+python -m labcore.check 4 cost
+python -m labcore.check 4 growth
+python -m labcore.check 4 scan
+python -m labcore.check 4 negative
+python -m labcore.check 4 verify
+python -m labcore.check 4 report
+
+LAB 5
+python -m labcore.check 5 config
+python -m labcore.check 5 hash
+python -m labcore.check 5 similar
+python -m labcore.check 5 random
+python -m labcore.check 5 seed
+python -m labcore.check 5 tests
+python -m labcore.check 5 verify
+python -m labcore.check 5 report
+
+LAB 6
+python -m labcore.check 6 contracts
+python -m labcore.check 6 registry
+python -m labcore.check 6 load
+python -m labcore.check 6 history
+python -m labcore.check 6 switch
+python -m labcore.check 6 monitor
+python -m labcore.check 6 incident
+python -m labcore.check 6 report
+python -m labcore.check 6 verify
+
+LAB 7
+python -m labcore.check 7 bench
+python -m labcore.check 7 clean
+python -m labcore.check 7 shift
+python -m labcore.check 7 prior
+python -m labcore.check 7 windows
+python -m labcore.check 7 evidently
+python -m labcore.check 7 incident
+python -m labcore.check 7 report
+python -m labcore.check 7 verify
+
+LAB 8
+python -m labcore.check 8 compare
+python -m labcore.check 8 load
+python -m labcore.check 8 alerts
+python -m labcore.check 8 incidents
+python -m labcore.check 8 report

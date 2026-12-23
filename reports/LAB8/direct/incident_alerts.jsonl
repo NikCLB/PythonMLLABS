@@ -1,0 +1,4 @@
+{"time": "2026-12-23T22:03:54.634187+00:00", "metric": "down", "value": 1.0, "threshold": 0, "level": "critical", "action": "Перезапустить сервис из конфигурации"}
+{"time": "2026-12-23T22:04:04.322273+00:00", "metric": "worker_failures", "value": 1.0, "threshold": 0, "level": "warning", "action": "Повторить пакет последовательно"}
+{"time": "2026-12-23T22:04:04.525640+00:00", "metric": "hash_mismatch", "value": 1.0, "threshold": 0, "level": "warning", "action": "Отклонить файл до десериализации"}
+{"time": "2026-12-23T22:04:39.649464+00:00", "metric": "validator_miss", "value": 0.35, "threshold": 0.1, "level": "warning", "action": "Остановить продвижение модели"}

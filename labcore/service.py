@@ -170,4 +170,10 @@ def build(c, root=None, drill=False):
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run(build(config()), host="127.0.0.1", port=8133, access_log=False)
+    uvicorn.run(
+        build(config()),
+        host="127.0.0.1",
+        port=int(os.getenv("LAB_PORT", "8133")),
+        timeout_keep_alive=int(os.getenv("LAB_KEEP_ALIVE", "5")),
+        access_log=False,
+    )

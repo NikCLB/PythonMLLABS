@@ -15,7 +15,7 @@
 | 7 | [Параллелизм и дрейф](reports/LAB7/lab7_report.md) | [Комплект](reports/LAB7/) | [Скринкаст](videos/lab7.mp4) |
 | 8 | [Сборка, нагрузка и отказы](reports/LAB8/lab8_report.md) | [Комплект](reports/LAB8/) | [Скринкаст](videos/lab8.mp4) |
 
-**ЛР 8.** В итоговую запись вошли проверки и оба живых испытания. Отдельные файлы — [нагрузка ×20](videos/load_x20.mp4) и [отказы ×10](videos/incidents_x10.mp4). Скринкасты записаны с текстовыми пояснениями без озвучки.
+**ЛР 8.** В итоговую запись вошли проверки и три записи повторных испытаний. Отдельные файлы — [нагрузка ×20](videos/load_x20.mp4), [отказы ×10](videos/incidents_x10.mp4) и [контроль DL ×30](videos/retest_x30.mp4). Все одиннадцать видео сняты с окон Windows Console Host через FFmpeg gdigrab. Команды запускаются автоматически из CMD. Пояснения даны на экране без озвучки. [Сводка повторного испытания и исходные журналы](reports/LAB8/direct/README.md).
 
 [Общие измерения и базовая модель](reports/supplement.md) · [Выгрузка MLflow](reports/tracking.csv) · [Чек-лист и раскрытие ИИ](reports/LAB8/defense_checklist.md) · [Рецензия](review.md) · [Комментарий](critical_comment.md)
 
@@ -99,11 +99,9 @@ python -m labcore.supplement --audit
 python -m labcore.recheck
 python -m labcore.figures
 python -m labcore.supplement --audit
-python -m labcore.defense
-python -m labcore.assemble
 ```
 
-Модуль defense запускает команды проверки в изолированных вкладках и записывает экраны в runtime/defense. Модуль assemble переносит семь роликов в videos и объединяет восьмую проверку с двумя записями испытаний. После добавления итоговых файлов в индекс Git манифест обновляется командой `python -m labcore.manifest --create`. Собственный файл манифеста исключён из хеширования.
+[Команды проверок](reports/LAB8/direct/commands.txt) можно повторить из корня проекта. В ЛР 8 сначала сверяются результаты исходного отчёта, затем показаны отдельные повторные испытания под нагрузкой и при отказах. Браузерный режим модулей trial, defense и assemble для опубликованных видео не использовался. После добавления итоговых файлов в индекс Git манифест обновляется командой `python -m labcore.manifest --create`. Собственный файл манифеста исключён из хеширования.
 
 ## Изменения
 

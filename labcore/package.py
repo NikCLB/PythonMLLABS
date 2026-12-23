@@ -40,7 +40,7 @@ def validate(path, n):
         ]:
             assert z.getinfo(key).file_size > 0
         if n == 8:
-            for key in ["load_x20", "incidents_x10"]:
+            for key in ["load_x20", "incidents_x10", "retest_x30"]:
                 assert z.getinfo("videos/" + key + ".mp4").file_size > 0
             manifest = "reports/LAB8/artifacts_manifest.json"
         else:

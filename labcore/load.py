@@ -25,8 +25,11 @@ def load(c):
         ("drift", 600, "dl", 1, 24),
         ("rollback", 600, "ml", 1, 22),
     ]
+    if os.getenv("LAB_DL_ONLY") == "1":
+        stages = [stage for stage in stages if stage[0] == "dl"]
+    endpoint = url.replace(":8133", f":{int(os.getenv('LAB_PORT', '8133'))}")
     with (
-        httpx.Client(base_url=url, timeout=5, trust_env=False) as h,
+        httpx.Client(base_url=endpoint, timeout=5, trust_env=False) as h,
         ThreadPoolExecutor(workers) as pool,
         run(8, "load", c) as r,
         (p / "telemetry.csv").open("w", buffering=1) as stream,
@@ -44,7 +47,8 @@ def load(c):
                     int(data["rejected"]),
                     data["probability"],
                 ]
-            except (httpx.HTTPError, ValueError, KeyError):
+            except (httpx.HTTPError, ValueError, KeyError) as exc:
+                print(time.strftime("%H:%M:%S"), "request failed", type(exc).__name__, flush=True)
                 return [0, (time.perf_counter() - start) * 1000, "lost", 0, 0]
 
         results = []
@@ -110,10 +114,15 @@ def load(c):
                     ]
                     print(*rec, sep=",", file=stream)
                     print(
+                        time.strftime("%H:%M:%S"),
                         label,
+                        "sec",
                         round(elapsed),
+                        "requests",
                         count,
+                        "p95 ms",
                         round(b, 2),
+                        "PSI",
                         round(shift, 2),
                         flush=True,
                     )
