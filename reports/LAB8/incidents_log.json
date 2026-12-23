@@ -1,0 +1,55 @@
+[
+  {
+    "case": "C1",
+    "result": "Восстановление 12.03 с, потери 1, smoke 7/7",
+    "smoke": {
+      "health": 200,
+      "models": 200,
+      "metrics": 200,
+      "predict": 200,
+      "predict/batch": 200,
+      "promote": 200,
+      "rollback": 200
+    },
+    "lost": 1,
+    "alert_s": 2.1089999999967404,
+    "recovery_s": 12.030999999995402
+  },
+  {
+    "case": "C2",
+    "result": "Повтор 32/32, сервис доступен",
+    "health_checks": 7,
+    "worker_failures": 1,
+    "status": 200
+  },
+  {
+    "case": "C3",
+    "result": "HTTP 409, рабочая версия 100/100",
+    "expected": "dea67c1b571d16c379a2ec983fae427eaa6b80a4b17e44a19f9199a4c7a2def3",
+    "actual": "70bddfb914990fee904e07ddbc5df3a4b22bf8177714445bea2790856df334fc",
+    "detail": {
+      "detail": "SHA-256 mismatch"
+    }
+  },
+  {
+    "case": "C4",
+    "result": "Пауза 26.0 с, принято 1024, PSI 0.007",
+    "gap_s": 26.04699999999866,
+    "mode": "degraded -> normal",
+    "before": 512,
+    "after": 1024,
+    "psi": 0.007425485224727397,
+    "recovery_windows": 1
+  },
+  {
+    "case": "C5",
+    "result": "Неверный chunk отклонён, повтор успешен",
+    "bad_exit": 1,
+    "good_exit": 0,
+    "detail": [
+      "chunk",
+      "  Input should be greater than 0 [type=greater_than, input_value=-1, input_type=int]",
+      "    For further information visit https://errors.pydantic.dev/2.14/v/greater_than"
+    ]
+  }
+]
