@@ -1,0 +1,17 @@
+repos:
+  - repo: local
+    hooks:
+      - id: style
+        name: Ruff
+        language: system
+        entry: python -m ruff check
+        types: [python]
+      - id: guard
+        name: Проверка секретов и размера
+        language: system
+        entry: python labcore/guard.py
+      - id: smoke
+        name: Быстрые тесты
+        language: system
+        entry: python -m pytest tests/test_guard.py -q
+        pass_filenames: false

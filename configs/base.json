@@ -1,0 +1,32 @@
+{
+  "seed": 43,
+  "chunk": 32,
+  "batch": 32,
+  "epochs": 55,
+  "patience": 7,
+  "hidden": [
+    64,
+    32
+  ],
+  "lr": 0.003,
+  "alpha": [
+    0.001,
+    0.01
+  ],
+  "path": "data",
+  "model": "logistic",
+  "features": 30,
+  "distance": "rms",
+  "limit": 3.2,
+  "confidence": 0.55,
+  "mode": "similar",
+  "size": 4096,
+  "shift": 0,
+  "prior": null,
+  "flip": 0,
+  "window": 512,
+  "step": 256,
+  "psi": 0.23,
+  "csi": 0.12,
+  "workers": 2
+}
