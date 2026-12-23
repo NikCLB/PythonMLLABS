@@ -1,0 +1,44 @@
+[
+  {
+    "stage": "warmup",
+    "switch_s": 0.005073199994512834,
+    "success": 50,
+    "lost": 0,
+    "version": "ml"
+  },
+  {
+    "stage": "ml",
+    "switch_s": 0.016387999996368308,
+    "success": 50,
+    "lost": 0,
+    "version": "ml"
+  },
+  {
+    "stage": "dl",
+    "switch_s": 0.09195940000063274,
+    "success": 50,
+    "lost": 0,
+    "version": "dl"
+  },
+  {
+    "stage": "variable",
+    "switch_s": 0.009106299999984913,
+    "success": 50,
+    "lost": 0,
+    "version": "dl"
+  },
+  {
+    "stage": "drift",
+    "switch_s": 0.00641170000017155,
+    "success": 50,
+    "lost": 0,
+    "version": "dl"
+  },
+  {
+    "stage": "rollback",
+    "switch_s": 0.005183900000702124,
+    "success": 50,
+    "lost": 0,
+    "version": "ml"
+  }
+]
