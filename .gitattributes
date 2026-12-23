@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.npz binary
+*.pt binary
+*.joblib binary
+*.png binary
+*.mp4 binary
+*.webm binary

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.coverage
+.pytest_cache/
+.ruff_cache/
+mlruns/
+mlartifacts/
+.env*
+data/
+runtime/
+build/
+dist/
