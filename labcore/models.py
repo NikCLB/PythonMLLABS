@@ -133,7 +133,12 @@ def predict_dl(c, m, x, device="cpu"):
 
 def fit_validator(c, mode):
     s, _ = scaler(c, mode)
-    return {"mean": s.mean_, "scale": s.scale_, "limit": c.limit, "confidence": c.confidence}
+    return {
+        "mean": s.mean_,
+        "scale": s.scale_,
+        "limit": c.limit,
+        "confidence": c.confidence,
+    }
 
 
 def reject(m, x, prob):

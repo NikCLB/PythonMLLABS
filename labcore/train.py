@@ -116,7 +116,12 @@ def main(n, c):
                 for k, v in vals.items():
                     rows.append(
                         meta
-                        | {"metric": k, "value": v, "low": ci[k].iloc[0], "high": ci[k].iloc[1]}
+                        | {
+                            "metric": k,
+                            "value": v,
+                            "low": ci[k].iloc[0],
+                            "high": ci[k].iloc[1],
+                        }
                     )
             else:
                 rows.append(meta | vals)

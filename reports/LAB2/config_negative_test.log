@@ -1,0 +1,13 @@
+1 validation error for Settings
+chunk
+  Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than
+1 validation error for Settings
+epochs
+  Input should be greater than 0 [type=greater_than, input_value=-1, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than
+1 validation error for Settings
+lr
+  Input should be greater than 0 [type=greater_than, input_value=0, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/greater_than
+LEAK caught: max mean offset 18.776969937483614
