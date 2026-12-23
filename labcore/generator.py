@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 
 
-def generate(c):
-    train = pd.read_csv(c.path / "train.csv")
+def generate(c, *, validation=False):
+    train = pd.read_csv(c.path / ("val.csv" if validation else "train.csv"))
     rng = np.random.default_rng(c.seed)
     x = train.iloc[:, :-1]
     y = rng.binomial(1, train.y.mean() if c.prior is None else c.prior, c.size)

@@ -25,9 +25,25 @@ def source_data(c, source):
     work.mkdir(exist_ok=True, parents=True)
     for i, split in enumerate(["train", "val"]):
         frame = simulate(
-            c.model_copy(update={"seed": c.seed + i, "size": c.size if i == 0 else 256})
+            c.model_copy(
+                update={"seed": c.seed + i, "size": c.size if i == 0 else 256}
+            ),
+            validation=split == "val",
         )
         frame.to_csv(work / (split + ".csv"), index=False)
+    training = pd.read_csv(work / "train.csv")
+    validation = pd.read_csv(work / "val.csv")
+    overlap = len(training.merge(validation, on=list(training.columns[:-1])))
+    assert overlap == 0
+    save(
+        folder(8) / "synthetic_split.json",
+        {
+            "train": len(training),
+            "val": len(validation),
+            "overlap": overlap,
+            "seed": c.seed,
+        },
+    )
     (work / "test.csv").write_bytes((c.path / "test.csv").read_bytes())
     return c.model_copy(update={"path": work})
 

@@ -69,7 +69,11 @@ def run(n, name, c):
 
 
 def report(n, title, body):
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    rev = (
+        subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        if Path(".git").exists()
+        else "Экспорт без истории Git"
+    )
     head = f"""# ЛР {n}. {title}
 
 Вариант 03 · {datetime.date.today()} · Автор скрыт по запросу
