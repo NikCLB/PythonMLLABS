@@ -101,8 +101,16 @@ def audit():
                 "metrics": json.dumps(r.data.metrics, sort_keys=True),
             }
         )
-    pd.DataFrame(rows).to_csv(root / "tracking.csv", index=False)
-    print("MLflow", len(rows), "finished runs")
+    target = root / "tracking.csv"
+    old = pd.read_csv(target, dtype=str) if target.exists() else pd.DataFrame()
+    combined = pd.concat([old, pd.DataFrame(rows)], ignore_index=True)
+    combined = (
+        combined[combined.run.isin(ids)]
+        .drop_duplicates("run", keep="last")
+        .sort_values("run")
+    )
+    combined.to_csv(target, index=False)
+    print("MLflow", len(combined), "finished runs")
 
 
 if __name__ == "__main__":

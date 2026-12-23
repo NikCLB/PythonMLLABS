@@ -19,6 +19,12 @@
 
 [Общие измерения и базовая модель](reports/supplement.md) · [Выгрузка MLflow](reports/tracking.csv) · [Чек-лист и раскрытие ИИ](reports/LAB8/defense_checklist.md) · [Рецензия](review.md) · [Комментарий](critical_comment.md)
 
+## Архивы для сдачи
+
+[ЛР 1](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB1.zip) · [ЛР 2](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB2.zip) · [ЛР 3](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB3.zip) · [ЛР 4](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB4.zip) · [ЛР 5](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB5.zip) · [ЛР 6](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB6.zip) · [ЛР 7](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB7.zip) · [ЛР 8](https://github.com/NikCLB/PythonMLLABS/raw/refs/heads/packages/LAB8.zip)
+
+Каждый ZIP содержит отчёт, обязательные артефакты своей работы, видео, рецензию и комментарий. Для ЛР 8 приложен полный проект, поскольку её манифест проверяет все восемь работ. [Сверка требований](audit.md).
+
 ## Быстрая проверка
 
 Из корня репозитория с Python 3.12. Команды ниже читают артефакты без переобучения и без внешних библиотек.
@@ -85,8 +91,20 @@ python -m labcore.supplement --audit
 
 Первый нагрузочный сценарий занимает около 55 минут. Он создаёт сервисы на loopback, опрашивает их, пишет CSV и снимает панель. В инцидентах используется отдельный дочерний процесс на порту 8145. Аварийная остановка применяется исключительно к тестовому экземпляру и процессу локального пула. Изменяются только копии контрольных точек. Пороговые значения указаны в [drills.json](configs/drills.json).
 
-Обычные скринкасты создаёт модуль labcore.demo, принимающий номера работ. Для записи ЛР 8 сначала нужен актуальный манифест. Сценарий labcore.assemble объединяет свежую экранную проверку ЛР 8 с двумя ускоренными записями. Перед повторной сборкой из новой записи уберите предыдущую копию runtime/acceptance.mp4. Сам манифест формируется после добавления всех файлов в Git командой python -m labcore.manifest --create. Собственный файл исключён. При записи экрана проверяется предварительный комплект, после добавления видео выполняется итоговая сверка всех файлов архива.
+## Повторная проверка и запись демонстраций
+
+В отдельном клоне выполните команды из корня проекта. Повторная проверка использует сохранённые исходные данные и модели. Выгрузка MLflow отражает доступные локальные прогоны. Исходные идентификаторы при новом обучении изменятся.
+
+```powershell
+python -m labcore.recheck
+python -m labcore.figures
+python -m labcore.supplement --audit
+python -m labcore.defense
+python -m labcore.assemble
+```
+
+Модуль defense запускает команды проверки в изолированных вкладках и записывает экраны в runtime/defense. Модуль assemble переносит семь роликов в videos и объединяет восьмую проверку с двумя записями испытаний. После добавления итоговых файлов в индекс Git манифест обновляется командой `python -m labcore.manifest --create`. Собственный файл манифеста исключён из хеширования.
 
 ## Изменения
 
-Рабочая ветка — experiments. Перед переносом изменений в main требуется успешный статус tests. [Шаблон описания](.github/pull_request_template.md) и [настройки pre-commit](.pre-commit-config.yaml) включены в репозиторий. Для подготовки кода, отчётов и автоматической записи проверок использован OpenAI Codex.
+Ветки experiments и verification содержат историю экспериментов и повторной проверки. Для main требуется успешный статус tests. [Шаблон описания](.github/pull_request_template.md) и [настройки pre-commit](.pre-commit-config.yaml) включены в репозиторий. Участие OpenAI Codex и способы проверки результатов раскрыты в [чек-листе защиты](reports/LAB8/defense_checklist.md).

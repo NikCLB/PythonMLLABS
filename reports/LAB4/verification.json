@@ -1,0 +1,8 @@
+{
+  "run": "9e8c865a475747d2b5a8ce5b0d7d411f",
+  "metrics": {
+    "own_rejected": 1,
+    "foreign_rejected": 114,
+    "total": 114
+  }
+}

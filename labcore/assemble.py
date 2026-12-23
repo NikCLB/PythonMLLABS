@@ -1,5 +1,6 @@
 """Join the recorded acceptance session with the two live drill recordings."""
 
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -10,16 +11,17 @@ def combine():
     ff = imageio_ffmpeg.get_ffmpeg_exe()
     v = Path("videos")
     original = v / "lab8.mp4"
-    src = Path("runtime/acceptance.mp4")
-    src.parent.mkdir(exist_ok=True)
-    if not src.exists():
-        original.replace(src)
+    src = Path("runtime/defense/lab8.mp4")
+    for n in range(1, 8):
+        file = src.parent / f"lab{n}.mp4"
+        if file.exists():
+            shutil.copyfile(file, v / file.name)
     args = [ff, "-loglevel", "error", "-y"]
     for f in (src, v / "load_x20.mp4", v / "incidents_x10.mp4"):
         args += ["-i", str(f)]
     graph = ";".join(
         f"[{i}:v]scale=1440:810,setsar=1,setpts=(PTS-STARTPTS)/{s},fps=20[v{i}]"
-        for i, s in enumerate((1.75, 1, 1))
+        for i, s in enumerate((1.4, 1, 1))
     )
     graph += ";[v0][v1][v2]concat=n=3:v=1:a=0[out]"
     subprocess.run(

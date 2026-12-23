@@ -130,7 +130,7 @@ def main(n, c):
                 if n == 2:
                     joblib.dump(m, artifact)
                     restored = joblib.load(artifact)
-                    extra = f"Выбран alpha {m[-1].alpha} по максимуму AP на validation. Базовый ответ «всегда доброкачественный» на test — {metrics(test[:, -1], np.zeros(len(test)))}."
+                    extra = f"Выбран alpha {m[-1].alpha} по максимуму AP на validation. Постоянный прогноз доброкачественного класса дал accuracy {np.mean(test[:, -1] == 0):.4f} и нулевую полноту. [Базовая модель с интервалами](baseline.csv)."
                 if n == 3:
                     torch.save(m, artifact)
                     restored = torch.load(artifact, weights_only=True)

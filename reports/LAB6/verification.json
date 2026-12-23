@@ -1,0 +1,10 @@
+{
+  "run": "6f2330d00c3c412ea8c72610cb745146",
+  "metrics": {
+    "valid": 200,
+    "missing": 422,
+    "wrong_type": 422,
+    "outside": 422,
+    "swaps": 2
+  }
+}
