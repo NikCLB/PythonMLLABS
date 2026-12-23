@@ -132,7 +132,7 @@ def build(archive):
 
 [Рецензия БЯМ, пункт {n}](review.md) · [Критический комментарий](critical_comment.md) · [Чек-лист и ИИ](reports/LAB8/defense_checklist.md)
 
-Оценки БЯМ относятся ко всему циклу из восьми работ. Ссылки за пределами комплекта открывают [полный репозиторий](https://github.com/NikCLB/PythonMLLABS). Для проверки распакуйте ZIP и выполните из корневой папки с Python 3.12 команду `python -m labcore.check {n} verify`. Список файлов и контрольных сумм находится в [манифесте архива](package_manifest.json). [Настройка окружения и полное воспроизведение]({URL}README.md).
+Оценки БЯМ относятся ко всему циклу из восьми работ. Ссылки за пределами комплекта открывают [полный репозиторий](https://github.com/NikCLB/PythonMLLABS). Команда проверки из корня распакованного архива при наличии Python 3.12 — `python -m labcore.check {n} verify`. Список файлов и контрольных сумм находится в [манифесте архива](package_manifest.json). [Настройка окружения и полное воспроизведение]({URL}README.md).
 """.encode()
                 continue
             data = files[key]

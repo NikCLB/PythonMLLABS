@@ -26,13 +26,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 11005,
-    "sha256": "8dbe5338506de1d4629841ded6f480ab3038e268e56eed81776e34622289f8e6"
+    "bytes": 10308,
+    "sha256": "385e5cd02ce0e3b7d8c5df99eac00372211e973cd85b7acfceb180fe405eada1"
   },
   {
     "path": "audit.md",
-    "bytes": 5701,
-    "sha256": "4a1ab61569fd3995ad7f3c176883c74bd64f3be9f73c38ad4a448ad9e1961571"
+    "bytes": 5671,
+    "sha256": "f7c30192ffc601641dfdd4646b5c50be40bfb8e8c45b0ee806a532422220806b"
   },
   {
     "path": "configs/base.json",
@@ -46,8 +46,8 @@
   },
   {
     "path": "critical_comment.md",
-    "bytes": 3031,
-    "sha256": "76c8604ae6de24f3d9947299d01f0d47a84797164841fd0722bdf0c22f8cd744"
+    "bytes": 3060,
+    "sha256": "535fb98bb85e10e5382b12c68385601b7e130e17d8f9f559c936d2e5547b0a31"
   },
   {
     "path": "data/random.csv",
@@ -191,8 +191,8 @@
   },
   {
     "path": "labcore/package.py",
-    "bytes": 6960,
-    "sha256": "348f3cdef1779ac11e388198823805aa103119c8affd2ff5517986b7f002f1d9"
+    "bytes": 6954,
+    "sha256": "9282e9f6a7d8f981b4aa0b4783069616ef3312af9b1d6cf97368f96d45b6657c"
   },
   {
     "path": "labcore/recheck.py",
@@ -526,13 +526,13 @@
   },
   {
     "path": "reports/LAB8/defense_checklist.md",
-    "bytes": 8099,
-    "sha256": "c504416391443be63343cb87c877ffbe0397ae7905d52e0be2ff780f948076d9"
+    "bytes": 7662,
+    "sha256": "4fc7717e4c4b97b026141e6fb8def924bb17105c77c27a5e25c846e0f3734bbe"
   },
   {
     "path": "reports/LAB8/direct/README.md",
-    "bytes": 6807,
-    "sha256": "3f21259bcf9179f9812f3e1a9febe60e12627317adca9bf6a369b5c048ec4f7d"
+    "bytes": 6930,
+    "sha256": "4ba81d6b05242df95daffab4464b0eeb097f0e06de2ca0397b10ffc33160ce7a"
   },
   {
     "path": "reports/LAB8/direct/commands.txt",
@@ -776,8 +776,8 @@
   },
   {
     "path": "review.md",
-    "bytes": 9900,
-    "sha256": "434ddffc3469f100f16420c4782497e162a29ea35c275729704b76f413d03095"
+    "bytes": 9967,
+    "sha256": "a3c90f08595095e44e365a7ca4588b3cc73c7107167fe3c76632b159bcd458f3"
   },
   {
     "path": "ruff.toml",
