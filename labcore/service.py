@@ -10,10 +10,12 @@ import joblib
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from joblib.externals.loky.process_executor import TerminatedWorkerError
 from pydantic import BaseModel, ConfigDict, Field
 
 from .base import config, folder, save, sha
 from .models import network, reject
+from .worker import prepare
 
 
 class Input(BaseModel):
@@ -40,7 +42,7 @@ class Switch(BaseModel):
     workers: int = Field(default=1, ge=1, le=os.cpu_count() or 1)
 
 
-def build(c, root=None):
+def build(c, root=None, drill=False):
     import torch
 
     torch.set_num_threads(1)
@@ -69,7 +71,7 @@ def build(c, root=None):
     net.eval()
     active = ("ml", 1)
     stats = {"requests": 0, "rejected": 0, "worker_failures": 0, "hash_failures": 0}
-    runtime = Path("runtime")
+    runtime = root if drill else Path("runtime")
     runtime.mkdir(exist_ok=True)
 
     def infer(x, version):
@@ -113,20 +115,21 @@ def build(c, root=None):
         x = np.array([row.x for row in req.rows])
         count = min(len(x), req.workers)
 
-        def worker(i, part):
-            fail = runtime / "stop_worker"
-            if i == 0 and fail.exists():
-                fail.unlink()
-                raise InterruptedError("worker stopped")
-            return infer(part, version)
-
         try:
+            fail = runtime / "stop_worker"
+            if drill and count > 1 and fail.exists():
+                fail.unlink()
+                x = np.vstack(
+                    joblib.Parallel(n_jobs=count, backend="loky")(
+                        joblib.delayed(prepare)(a, i == 0)
+                        for i, a in enumerate(np.array_split(x, count))
+                    )
+                )
             parts = joblib.Parallel(n_jobs=count, prefer="threads")(
-                joblib.delayed(worker)(i, a)
-                for i, a in enumerate(np.array_split(x, count))
+                joblib.delayed(infer)(a, version) for a in np.array_split(x, count)
             )
             results = functools.reduce(operator.iadd, parts, [])
-        except InterruptedError:
+        except TerminatedWorkerError:
             with lock:
                 stats["worker_failures"] += 1
             results = infer(x, version)

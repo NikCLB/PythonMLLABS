@@ -1,0 +1,13 @@
+{
+  "health_seconds": 30,
+  "recovery_seconds": 120,
+  "max_unavailable_requests": 1,
+  "clean_windows": 2,
+  "recall_min": 0.9,
+  "steps_per_second": 20,
+  "port": 8145,
+  "minimum_stage_seconds": 600,
+  "warmup_seconds": 300,
+  "min_requests": 10000,
+  "p95_multiplier": 1.5
+}
