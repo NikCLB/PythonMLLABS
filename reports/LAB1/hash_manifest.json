@@ -1,0 +1,22 @@
+[
+  {
+    "path": "data/raw.csv",
+    "sha256": "ff5fc1f247213db5fd49539610bcd5a98033bbd0307524fde3127251752aa073",
+    "bytes": 120483
+  },
+  {
+    "path": "data/train.csv",
+    "sha256": "748fdb8cb6588ca719f10ed683befbe210dfd9d98ced02f5358a63a320d57e16",
+    "bytes": 72913
+  },
+  {
+    "path": "data/val.csv",
+    "sha256": "57337223b2193c448557c52e7f4b0ef06fc305542c0346bb488c8ce3c4736d07",
+    "bytes": 24769
+  },
+  {
+    "path": "data/test.csv",
+    "sha256": "9705ff735c5ad7e70708352138867b054da4a826b037adbb19a48becb532b690",
+    "bytes": 24672
+  }
+]
