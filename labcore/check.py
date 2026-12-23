@@ -25,7 +25,62 @@ def check(n, action):
         return json.loads(read(name))
 
     report = read(f"lab{n}_report.md")
-    if action == "files":
+    if action == "verify":
+        v = obj("verification.json")
+        print("MLflow", v["run"])
+        for k, val in v["metrics"].items():
+            print(f"{k:25} {val:.7g}")
+        assert v["run"] in Path("reports/tracking.csv").read_text()
+    elif action == "baseline":
+        for z in rows("baseline.csv"):
+            print(
+                f"{z['metric']:14} {float(z['value']):.5f}   [{float(z['low']):.4f}, {float(z['high']):.4f}]"
+            )
+        assert float(rows("baseline.csv")[1]["value"]) == 0
+    elif action == "growth":
+        data = rows("stream_growth.csv")
+        for z in data:
+            print(f"{z['count']:>6} строк     {float(z['peak_MiB']):.3f} МиБ")
+        assert max(float(z["peak_MiB"]) for z in data) < 2
+    elif action == "scan":
+        for z in rows("shift_scan.csv"):
+            print(
+                f"Сдвиг {z['shift']:4}   отказ {z['rejected']:>3} / {z['total']}   {float(z['rate']):6.2%}"
+            )
+    elif action == "windows":
+        d = rows("evidently_windows.csv")
+        assert len(d) == 21
+        for scenario in ["clean", "shift", "prior"]:
+            group = [z for z in d if z["scenario"] == scenario]
+            print(scenario, len(group), "окон")
+            print("Последнее окно", group[-1]["evidently"][:65])
+    elif action == "incident":
+        z = json.loads(Path("reports/LAB8/incidents_log.json").read_text())[
+            2 if n == 6 else 1
+        ]
+        print(z["case"], z["result"])
+        if n == 6:
+            assert z["actual"] != z["expected"]
+            print("SHA-256 оригинала", z["expected"], sep="\n")
+            print("SHA-256 подмены", z["actual"], sep="\n")
+        else:
+            assert z["worker_failures"] == 1 and z["status"] == 200
+            print("HTTP", z["status"], "  Проверки /health", z["health_checks"])
+    elif action == "setup":
+        for z in read("install.log").splitlines():
+            if z.startswith(("Installed", "Checked", "All installed", "Using Python")):
+                print(z)
+        assert "All installed packages are compatible" in read("install.log")
+    elif action == "monitor":
+        d = [json.loads(s) for s in read("monitor.jsonl").splitlines()]
+        print("Отсчётов", len(d))
+        for k in ["ml", "dl"]:
+            sub = [z for z in d if z["version"] == k]
+            print(
+                k, len(sub), "отсчётов, максимум CPU", max(z["cpu"] for z in sub), "%"
+            )
+        print("Всего обработанных строк", d[-1]["requests"])
+    elif action == "files":
         for file in sorted(p.iterdir()):
             assert file.stat().st_size > 0
             print(f"{file.name:32} {file.stat().st_size:>9} B")
@@ -238,9 +293,16 @@ def check(n, action):
             for z in obj("incidents_log.json"):
                 print(z["case"], z["result"])
         elif action == "compare":
-            for z in rows("comparison.csv")[::1]:
-                if z["model"] == "ML":
-                    print(z["source"], z["model"], "recall", z["recall"])
+            d = rows("comparison.csv")
+            for source in ("real", "synthetic"):
+                for model in ("ML", "DL", "validator"):
+                    a, b = [
+                        z for z in d if z["source"] == source and z["model"] == model
+                    ]
+                    assert all(a[k] == b[k] for k in a if k not in ("seconds", "run"))
+                    print(
+                        f"{source:10} {model:10} recall {float(a['recall']):.4f}  повтор OK"
+                    )
         elif action == "manifest":
             items = obj("artifacts_manifest.json")
             assert all(digest(z["path"]) == z["sha256"] for z in items)
